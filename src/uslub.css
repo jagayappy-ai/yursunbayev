@@ -5,10 +5,25 @@
   font-display: swap;
 }
 
+/* Shrift yuklanguncha ulkan yozuvlar ekrandan chiqmasligi uchun toraytirilgan zaxira */
+@font-face {
+  font-family: "Zaxira";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"), local("Roboto-Bold");
+  font-weight: 600 800;
+  size-adjust: 84%;
+}
+
+@font-face {
+  font-family: "Zaxira";
+  src: local("Arial"), local("ArialMT"), local("Roboto"), local("Roboto-Regular");
+  font-weight: 400 500;
+}
+
 :root {
   --fon: #131212;
   --matn: #deded8;
-  --kul: #8e8d88;
+  --kul: #a9a8a2;
+  --chiziq: #474644; /* qatorlar orasidagi ingichka chiziq */
 
   --chet: clamp(16px, 3.4vw, 72px); /* sahifa chetidagi bo'sh joy */
   --ustun: clamp(12px, 1.7vw, 32px); /* ustunlar orasi */
@@ -35,8 +50,8 @@ body {
   margin: 0;
   overflow-x: clip;
   color: var(--matn);
-  font-family: "Bricolage Grotesque", Arial, sans-serif;
-  font-size: clamp(1rem, 0.92rem + 0.3vw, 1.4rem);
+  font-family: "Bricolage Grotesque", "Zaxira", sans-serif;
+  font-size: clamp(1.06rem, 0.98rem + 0.34vw, 1.5rem);
   line-height: 1.4;
   overflow-wrap: break-word;
 }
@@ -46,6 +61,8 @@ h2,
 h3,
 p,
 ul,
+dl,
+dd,
 figure {
   margin: 0;
   padding: 0;
@@ -137,20 +154,37 @@ p {
   stroke-linejoin: round;
 }
 
-/* ---------- Bosh ekran ---------- */
-
-.bosh {
-  padding: 8px var(--chet) 0;
-}
+/* ---------- Menyu ---------- */
 
 .menyu {
+  position: fixed;
+  z-index: 1;
+  inset: 0 0 auto;
   display: flex;
   justify-content: space-between;
-  margin-bottom: 40px;
+  padding: 4px var(--chet) 2px;
+  background: var(--fon);
 }
 
 .menyu .havola {
-  padding-block: 12px;
+  padding-block: 10px;
+}
+
+.menyu .tolqin {
+  clip-path: inset(-40% 100% -40% 0);
+  transition: clip-path 0.4s;
+}
+
+.menyu [aria-current] .tolqin,
+.menyu .havola:hover .tolqin,
+.menyu .havola:focus-visible .tolqin {
+  clip-path: inset(-40% 0 -40% 0);
+}
+
+/* ---------- Bosh ekran ---------- */
+
+.bosh {
+  padding: 100px var(--chet) 0;
 }
 
 .ism {
@@ -167,6 +201,7 @@ p {
   position: relative;
   margin: 44px calc(-1 * var(--chet)) 0 20vw;
   aspect-ratio: 4 / 5;
+  background: #545453; /* rasm yuklanguncha */
 }
 
 .bosh-rasm img {
@@ -177,21 +212,11 @@ p {
   object-fit: cover;
   object-position: 62% 50%;
   filter: grayscale(1) contrast(1.12) brightness(0.54);
-  animation: ochilish 1s cubic-bezier(0.2, 0.7, 0.1, 1) both;
 }
 
 .bosh-rasm .men {
   object-position: 50% 25%;
   filter: grayscale(1) brightness(0.75);
-}
-
-@keyframes ochilish {
-  from {
-    clip-path: inset(0 0 100% 0);
-  }
-  to {
-    clip-path: inset(0);
-  }
 }
 
 .kasb {
@@ -221,7 +246,7 @@ p {
 .ishlar,
 .konikmalar,
 .aloqa {
-  padding: clamp(120px, 17vw, 320px) var(--chet) 0;
+  padding: clamp(80px, 11.3vw, 213px) var(--chet) 0;
 }
 
 .haqimda-asosiy {
@@ -239,6 +264,13 @@ p {
   margin: 40px 0 0 20vw;
 }
 
+.haqimda-ustun {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 1.1em var(--ustun);
+  margin-top: 40px;
+}
+
 /* ---------- Ishlar ---------- */
 
 .ishlar .sarlavha {
@@ -246,7 +278,7 @@ p {
 }
 
 .ish {
-  margin-top: clamp(64px, 13vw, 220px);
+  margin-top: clamp(44px, 8.7vw, 147px);
 }
 
 .ish-rasm {
@@ -258,7 +290,6 @@ p {
   aspect-ratio: 16 / 10;
   object-fit: cover;
   object-position: 50% 0;
-  filter: grayscale(1) brightness(0.87);
 }
 
 .ish-rasm:has(.ish-telefon) {
@@ -274,13 +305,14 @@ p {
   background: var(--fon);
   border: 2px solid var(--kul);
   border-radius: clamp(8px, 1.3vw, 26px);
-  filter: grayscale(1);
 }
 
-.ish-rasm figcaption {
-  margin-top: 10px;
-  color: var(--kul);
-  font-size: 0.85em;
+.ish-telefon.tik {
+  bottom: -10%;
+  left: auto;
+  right: 6%;
+  width: 21%;
+  padding: 1%;
 }
 
 .ish-matn {
@@ -326,27 +358,25 @@ p {
 /* ---------- Ko'nikmalar ---------- */
 
 .konikmalar ul {
-  margin-top: clamp(48px, 7vw, 130px);
+  margin-top: clamp(20px, 2.6vw, 50px);
 }
 
 .konikmalar li {
   display: grid;
-  gap: 0.6em;
+  gap: 0.7em var(--ustun);
+  justify-items: start;
+  padding-block: clamp(22px, 2.2vw, 44px);
 }
 
 .konikmalar li + li {
-  margin-top: clamp(24px, 2.8vw, 56px);
+  border-top: 1px solid var(--chiziq);
 }
 
-.konikmalar li > span:first-child {
+.konikmalar h3 {
   font-size: clamp(1.8rem, 1.1rem + 3.6vw, 5.4rem);
   font-weight: 600;
   line-height: 0.96;
   letter-spacing: -0.03em;
-}
-
-.konikmalar .kul {
-  max-width: 24em;
 }
 
 /* ---------- Aloqa ---------- */
@@ -378,7 +408,7 @@ p {
 }
 
 .tepaga {
-  margin-top: clamp(72px, 9vw, 160px);
+  margin-top: clamp(48px, 6vw, 107px);
   padding-bottom: 32px;
   color: var(--kul);
   text-align: right;
@@ -392,19 +422,24 @@ p {
     animation: chizish 0.5s cubic-bezier(0.35, 0.1, 0.3, 1);
   }
 
-  .ish-ekran {
-    transition: filter 0.3s;
-  }
-
-  .ish-rasm a:hover .ish-ekran {
-    filter: grayscale(1) brightness(1);
-  }
-
   .tepaga .havola:hover {
     color: var(--matn);
   }
 }
 
+@media (hover: hover) and (min-width: 600px) {
+  .ish-rasm img {
+    filter: grayscale(1) brightness(0.87);
+    transition: filter 0.8s;
+  }
+
+  .ish-rasm a:hover img {
+    filter: grayscale(0) brightness(1);
+  }
+}
+
+/* Menyuda bo'lim almashganda va sahifa ochilganda to'lqin bir marta chiziladi */
+.menyu [aria-current] .tolqin,
 .havola:focus-visible .tolqin {
   animation: chizish 0.5s cubic-bezier(0.35, 0.1, 0.3, 1);
 }
@@ -424,16 +459,20 @@ p {
   .menyu {
     justify-content: flex-end;
     gap: 32px;
+    padding-block: 12px 6px;
   }
 
-  .bosh {
+  .bosh,
+  .haqimda {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
     column-gap: var(--ustun);
-    padding-top: 16px;
   }
 
-  .menyu,
+  .bosh {
+    padding-top: 110px;
+  }
+
   .ism,
   .kasb {
     grid-column: 1 / -1;
@@ -459,15 +498,34 @@ p {
     grid-column: 1 / 8;
   }
 
+  .haqimda .sarlavha,
+  .haqimda-asosiy {
+    grid-column: 1 / -1;
+  }
+
   .haqimda-qolgani {
-    margin-left: 41.6vw;
+    grid-area: 3 / 6 / 4 / -1;
+    margin-left: 0;
+  }
+
+  .haqimda-ustun {
+    grid-area: 3 / 1 / 4 / 5;
+    grid-template-columns: 1fr;
+    align-content: start;
+  }
+
+  .konikmalar li {
+    grid-template-columns: 1fr auto;
+  }
+
+  .konikmalar h3 {
+    grid-column: 1 / -1;
   }
 }
 
 /* ---------- Kompyuter ---------- */
 
 @media (min-width: 1000px) {
-  .haqimda,
   .ish,
   .konikmalar,
   .aloqa {
@@ -478,17 +536,15 @@ p {
 
   /* Ism, rasm va kasb bitta ekranga sig'adi */
   .bosh {
-    --katta: min(calc((var(--eni) - 23em) / (var(--n) * var(--harf))), 22svh); /* 23em menyuga qoladi */
+    --katta: min(calc((var(--eni) - 22em) / (var(--n) * var(--harf))), 22svh); /* 22em menyuga qoladi */
     grid-template-rows: auto minmax(200px, 1fr) auto;
     min-height: max(min(100svh, 78vw), 560px);
     padding: clamp(18px, 2.4vw, 48px) var(--chet) clamp(22px, 2.6vw, 48px);
   }
 
   .menyu {
-    grid-area: 1 / 8 / 2 / -1;
     gap: clamp(20px, 1.9vw, 40px);
-    align-self: start;
-    margin: 0;
+    padding-block: clamp(16px, 1.9vw, 36px) 8px;
   }
 
   .menyu .havola {
@@ -496,6 +552,8 @@ p {
   }
 
   .ism {
+    position: relative;
+    z-index: 2; /* menyu bilan yonma-yon turadi, sahifa yurganda uning ustidan o'tadi */
     grid-area: 1 / 1 / 2 / -1;
     justify-self: start;
     font-size: var(--katta);
@@ -540,10 +598,13 @@ p {
     grid-column: 5 / -1;
   }
 
+  .haqimda-qolgani,
+  .haqimda-ustun {
+    margin-top: clamp(40px, 5vw, 96px);
+  }
+
   .haqimda-qolgani {
-    grid-column: 8 / 12;
-    max-width: none;
-    margin: clamp(40px, 5vw, 96px) 0 0;
+    grid-column: 8 / -1;
   }
 
   .ish-matn {
@@ -580,8 +641,13 @@ p {
     align-self: center;
   }
 
+  /* pastga osilib turgan telefon rasmi keyingi qatorga yaqin kelib qolmasin */
   .ish-rasm:has(.ish-telefon) {
-    margin-bottom: 0;
+    margin-bottom: 1.6vw;
+  }
+
+  .ish-rasm:has(.tik) {
+    margin-bottom: 3.4vw;
   }
 
   .ish-telefon {
@@ -592,16 +658,6 @@ p {
 
   .konikmalar ul {
     grid-column: 4 / -1;
-  }
-
-  .konikmalar li {
-    grid-template-columns: 5fr 3fr;
-    align-items: end;
-    column-gap: var(--ustun);
-  }
-
-  .konikmalar li > span:only-child {
-    grid-column: 1 / -1;
   }
 
   .aloqa h2 {

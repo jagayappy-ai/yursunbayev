@@ -62,4 +62,23 @@ function saytMalumoti(): Plugin {
   };
 }
 
-export default defineConfig({ define, plugins: [react(), saytMalumoti()] });
+/** CSS'ni HTML ichiga qo'yadi, skriptni esa navbat oxiriga suradi: sekin internetda ham bosh ekran darrov chiqadi. */
+function tezChizish(): Plugin {
+  return {
+    name: "tez-chizish",
+    transformIndexHtml: {
+      order: "post",
+      handler(html, { bundle }) {
+        if (!bundle) return html;
+        for (const [nom, fayl] of Object.entries(bundle)) {
+          if (fayl.type !== "asset" || !nom.endsWith(".css")) continue;
+          html = html.replace(new RegExp(`<link[^>]*href="/${nom}"[^>]*>`), () => `<style>${fayl.source}</style>`);
+          delete bundle[nom];
+        }
+        return html.replace('<script type="module"', '<script type="module" fetchpriority="low"');
+      },
+    },
+  };
+}
+
+export default defineConfig({ define, plugins: [react(), saytMalumoti(), tezChizish()] });

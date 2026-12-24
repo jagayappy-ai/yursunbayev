@@ -1,4 +1,4 @@
-import { Fragment, type CSSProperties } from "react";
+import { Fragment, useEffect, useState, type CSSProperties } from "react";
 import { Doira, Strelka, Tolqin } from "./Chizma.tsx";
 import * as data from "./data.ts";
 import { togrila } from "./matn.ts";
@@ -22,10 +22,15 @@ function Zich({ children }: { children: string }) {
   );
 }
 
-function Havola({ nom, havola }: data.Havola) {
+function Havola({ nom, havola, hozirgi }: data.Havola & { hozirgi?: boolean }) {
   const tashqi = havola.startsWith("http");
   return (
-    <a className="havola" href={havola} {...(tashqi && { target: "_blank", rel: "noopener" })}>
+    <a
+      className="havola"
+      href={havola}
+      aria-current={hozirgi || undefined}
+      {...(tashqi && { target: "_blank", rel: "noopener" })}
+    >
       <span>
         {nom}
         <Tolqin matn={nom} />
@@ -35,21 +40,53 @@ function Havola({ nom, havola }: data.Havola) {
   );
 }
 
+/** Ekranda hozir qaysi bo'lim turganini kuzatadi. Bosh ekranda menyuning birinchisi belgilanadi. */
+function useHozirgiBolim() {
+  const [hozirgi, setHozirgi] = useState(menyu[0].havola);
+  useEffect(() => {
+    const yangila = () => {
+      const oxirida = scrollY + innerHeight > document.documentElement.scrollHeight - 10;
+      const yetganlar = menyu.filter(({ havola }) => {
+        const bolim = document.getElementById(havola.slice(1));
+        return bolim && (oxirida || bolim.getBoundingClientRect().top < innerHeight * 0.4);
+      });
+      setHozirgi((yetganlar.at(-1) ?? menyu[0]).havola);
+    };
+    yangila();
+    addEventListener("scroll", yangila, { passive: true });
+    addEventListener("resize", yangila);
+    return () => {
+      removeEventListener("scroll", yangila);
+      removeEventListener("resize", yangila);
+    };
+  }, []);
+  return hozirgi;
+}
+
+function Menyu() {
+  const hozirgi = useHozirgiBolim();
+  return (
+    <nav className="menyu" aria-label="Menyu">
+      {menyu.map((m) => (
+        <Havola key={m.havola} {...m} hozirgi={m.havola === hozirgi} />
+      ))}
+    </nav>
+  );
+}
+
 function Bosh() {
   return (
     <header className="bosh" id="bosh" style={harflar(bosh.ism.length)}>
-      <nav className="menyu" aria-label="Menyu">
-        {menyu.map((m) => (
-          <Havola key={m.havola} {...m} />
-        ))}
-      </nav>
       <h1 className="ism">{bosh.ism}</h1>
       <p className="bosh-yuqori">{bosh.yuqoriMatn}</p>
       <figure className="bosh-rasm">
         {__MEN_BOR__ ? (
           <img className="men" src="/men.jpg" alt={bosh.ism} fetchPriority="high" />
         ) : (
-          <img src={bosh.rasm} alt={bosh.rasmMatni} fetchPriority="high" />
+          <picture>
+            <source media="(max-width: 599px)" srcSet={bosh.telefonRasmi} />
+            <img src={bosh.rasm} alt={bosh.rasmMatni} fetchPriority="high" />
+          </picture>
         )}
       </figure>
       <p className="kasb" style={{ "--k": engUzunSoz(bosh.kasb) } as CSSProperties}>
@@ -83,6 +120,14 @@ function Haqimda() {
           <p key={matn}>{matn}</p>
         ))}
       </div>
+      <dl className="haqimda-ustun">
+        {haqimda.ustun.map(({ nom, matn }) => (
+          <div key={nom}>
+            <dt className="kul">{nom}</dt>
+            <dd>{matn}</dd>
+          </div>
+        ))}
+      </dl>
     </section>
   );
 }
@@ -92,7 +137,12 @@ function Rasm({ ish }: { ish: data.Ish }) {
     <>
       <img className="ish-ekran" src={ish.rasm} alt={ish.rasmMatni} loading="lazy" />
       {ish.telefonRasmi && (
-        <img className="ish-telefon" src={ish.telefonRasmi} alt={ish.telefonRasmiMatni} loading="lazy" />
+        <img
+          className={ish.telefonTik ? "ish-telefon tik" : "ish-telefon"}
+          src={ish.telefonRasmi}
+          alt={ish.telefonRasmiMatni}
+          loading="lazy"
+        />
       )}
     </>
   );
@@ -105,7 +155,6 @@ function Rasm({ ish }: { ish: data.Ish }) {
       ) : (
         rasmlar
       )}
-      {ish.rasmIzohi && <figcaption>{ish.rasmIzohi}</figcaption>}
     </figure>
   );
 }
@@ -142,12 +191,13 @@ function Konikmalar() {
     <section className="konikmalar" id="konikmalar">
       <Sarlavha>{konikmalar.sarlavha}</Sarlavha>
       <ul>
-        {konikmalar.royxat.map(({ nom, izoh }) => (
+        {konikmalar.royxat.map(({ nom, izoh, loyiha }) => (
           <li key={nom}>
-            <span>
+            <h3>
               <Zich>{nom}</Zich>
-            </span>
-            {izoh && <span className="kul">{izoh}</span>}
+            </h3>
+            <p className="kul">{izoh}</p>
+            {loyiha && <Havola {...loyiha} />}
           </li>
         ))}
       </ul>
@@ -188,6 +238,7 @@ function Aloqa() {
 export function App() {
   return (
     <>
+      <Menyu />
       <Bosh />
       <main>
         <Haqimda />

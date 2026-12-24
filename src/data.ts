@@ -37,6 +37,7 @@ export const bosh = {
 
   // public/men.jpg qo'shilsa, sayt uning o'rniga o'shani oq-qora qilib qo'yadi.
   rasm: "/qush.webp",
+  telefonRasmi: "/qush-telefon.webp", // telefon uchun yengilroq nusxa
   rasmMatni: "Devor yonida uchayotgan qush va uning devorga tushgan soyasi",
 };
 
@@ -50,6 +51,10 @@ export const haqimda = {
     // Qiziqishlaringizni shu yerga yangi qator qilib qo'shing, masalan:
     // "Ishdan tashqari ... qiziqaman.",
   ],
+  ustun: [
+    { nom: "Hozir", matn: "Vionex" },
+    { nom: "Asosiy vositalar", matn: "React, TypeScript, Supabase" },
+  ],
 };
 
 export type Ish = {
@@ -58,9 +63,9 @@ export type Ish = {
   texnologiyalar: string[];
   rasm: string;
   rasmMatni: string;
-  rasmIzohi?: string;
   telefonRasmi?: string;
   telefonRasmiMatni?: string;
+  telefonTik?: boolean; // telefon rasmi bo'yiga cho'zilgan bo'lsa: true
   havola?: string; // bo'lmasa, havola chiqmaydi
   belgi?: string; // masalan: "ishlab chiqilmoqda"
 };
@@ -88,23 +93,44 @@ export const ishlar: { sarlavha: string; royxat: Ish[] } = {
     },
     {
       nom: "Vionex",
-      matn: "O'zimning Telegram klientim, ya'ni Telegram uchun alohida ilova. Windows va telefon uchun qilyapman. Hali tayyor emas, shuning uchun havolasi yo'q.",
+      matn: "O'zimning Telegram klientim, ya'ni Telegram uchun alohida ilova. Windows va telefon uchun qilyapman.",
       texnologiyalar: ["React", "TypeScript", "GramJS", "Electron"],
-      rasm: "/ishlar/vionex-eskiz.webp",
-      rasmMatni: "Vionex ilovasining qo'lda chizilgandek eskizi",
-      rasmIzohi: "Bu eskiz, ilovaning o'zi emas.",
+      rasm: "/ishlar/vionex.webp",
+      rasmMatni: "Vionex'ning kompyuterdagi kirish sahifasi",
+      telefonRasmi: "/ishlar/vionex-telefon.webp",
+      telefonRasmiMatni: "Vionex'ning telefondagi kirish sahifasi",
+      telefonTik: true,
+      havola: "https://dist-lemon-nu.vercel.app",
       belgi: "ishlab chiqilmoqda",
     },
   ],
 };
 
-export const konikmalar: { sarlavha: string; royxat: { nom: string; izoh?: string }[] } = {
+export type Konikma = { nom: string; izoh: string; loyiha?: Havola };
+
+export const konikmalar: { sarlavha: string; royxat: Konikma[] } = {
   sarlavha: "KO'NIKMALAR",
   royxat: [
-    { nom: "React saytlar" },
-    { nom: "Full-stack saytlar", izoh: "Login va ma'lumotlar bazasi bilan. Baza uchun Supabase ishlataman." },
-    { nom: "Admin panel" },
-    { nom: "Brauzerdagi 3D o'yinlar" },
+    {
+      nom: "React saytlar",
+      izoh: "Telefonda ham, kompyuterda ham ishlaydi.",
+      loyiha: { nom: "Vionex", havola: "https://dist-lemon-nu.vercel.app" },
+    },
+    {
+      nom: "Full-stack saytlar",
+      izoh: "Login va ma'lumotlar bazasi bilan. Bazasi Supabase'da.",
+      loyiha: { nom: "StudyPath", havola: "https://studypath-uz.vercel.app" },
+    },
+    {
+      nom: "Admin panel",
+      izoh: "Saytdagi ma'lumotni kod yozmasdan o'zgartirasiz.",
+      loyiha: { nom: "StudyPath", havola: "https://studypath-uz.vercel.app" },
+    },
+    {
+      nom: "Brauzerdagi 3D o'yinlar",
+      izoh: "O'rnatish shart emas, havolani ochib o'ynaysiz.",
+      loyiha: { nom: "3D mashina o'yini", havola: "https://oyin-three-drab.vercel.app" },
+    },
   ],
 };
 
@@ -115,8 +141,8 @@ export const aloqa = {
   // Username'ni yozib, qator boshidagi // ni olib tashlang.
   tarmoqlar: [
     { nom: `@${telegram}`, havola: `https://t.me/${telegram}` },
+    { nom: "GitHub", havola: "https://github.com/jagayappy-ai" },
     // { nom: "Instagram", havola: "https://instagram.com/USERNAME" },
-    // { nom: "GitHub", havola: "https://github.com/USERNAME" },
   ] as Havola[],
 
   tepaga: "tepaga",

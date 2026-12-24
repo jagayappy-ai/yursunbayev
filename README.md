@@ -33,10 +33,10 @@ GitHub'ga push qilishning o'zi saytni yangilamaydi.
 
 Domen ulaganda faqat `sayt.manzil` qatori almashadi. Canonical, Open Graph, `sitemap.xml` va `robots.txt` manzilni o'shandan oladi.
 
-`public/men.jpg` qo'yilsa, keyingi build'da qush o'rniga o'sha rasm chiqadi. Uni oq-qora qilish shart emas, sayt o'zi qiladi.
+`public/men.jpg` qo'yilsa, keyingi build'da qush o'rniga o'sha rasm chiqadi. Uni oq-qora qilish shart emas, sayt o'zi qiladi. Hajmi 300 KB dan oshmagani yaxshi, aks holda telefonda sekin ochiladi.
 
 ## Rasm va shrift
 
 - Bosh ekrandagi rasm: [Magpie's Shadow](https://commons.wikimedia.org/wiki/File:Magpie%27s_Shadow_(Unsplash).jpg), muallifi Darius K (Unsplash'da drazgoosh), litsenziyasi [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
 - Shrift: [Bricolage Grotesque](https://github.com/ateliertriay/bricolage), SIL Open Font License 1.1. Litsenziya matni `public/shrift/OFL.txt` da. Shrift faylida faqat saytga kerakli belgilar qoldirilgan.
-- StudyPath va o'yin rasmlari o'sha saytlarning o'zidan olingan skrinshotlar. Vionex rasmi eskiz, ilovaning skrinshoti emas.
+- Loyiha rasmlari o'sha saytlarning o'zidan olingan skrinshotlar. Vionex'da faqat kirish sahifasi ko'rsatilgan.
