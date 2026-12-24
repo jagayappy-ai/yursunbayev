@@ -1,0 +1,33 @@
+# Yursunbayev
+
+Shaxsiy saytim: https://yursunbayev.vercel.app
+
+React, TypeScript va Vite'da qilingan. Uslubi oddiy CSS, boshqa kutubxona yo'q.
+
+## Ishga tushirish
+
+```
+npm install
+npm run dev
+```
+
+Tayyor sayt `npm run build` bilan yig'iladi, natija `dist` papkasiga tushadi.
+
+## Nimani qayerdan o'zgartirish mumkin
+
+| Nima | Qayerda |
+| --- | --- |
+| Hamma matn va havolalar | `src/data.ts` |
+| Sayt manzili | `src/data.ts` ichidagi `sayt.manzil` |
+| Bosh ekrandagi rasm | `public/men.jpg` |
+| Havola yuborilganda chiqadigan rasm | `public/og.jpg`, 1200×630 |
+
+Domen ulaganda faqat `sayt.manzil` qatori almashadi. Canonical, Open Graph, `sitemap.xml` va `robots.txt` manzilni o'shandan oladi.
+
+`public/men.jpg` qo'yilsa, keyingi build'da qush o'rniga o'sha rasm chiqadi. Uni oq-qora qilish shart emas, sayt o'zi qiladi.
+
+## Rasm va shrift
+
+- Bosh ekrandagi rasm: [Magpie's Shadow](https://commons.wikimedia.org/wiki/File:Magpie%27s_Shadow_(Unsplash).jpg), muallifi Darius K (Unsplash'da drazgoosh), litsenziyasi [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+- Shrift: [Bricolage Grotesque](https://github.com/ateliertriay/bricolage), SIL Open Font License 1.1. Litsenziya matni `public/shrift/OFL.txt` da. Shrift faylida faqat saytga kerakli belgilar qoldirilgan.
+- StudyPath va o'yin rasmlari o'sha saytlarning o'zidan olingan skrinshotlar. Vionex rasmi eskiz, ilovaning skrinshoti emas.

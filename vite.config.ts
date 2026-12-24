@@ -1,0 +1,65 @@
+import { existsSync } from "node:fs";
+import react from "@vitejs/plugin-react";
+import { createElement } from "react";
+import { renderToString } from "react-dom/server";
+import { createServer, defineConfig, type Plugin } from "vite";
+import { sayt } from "./src/data.ts";
+import { togrila } from "./src/matn.ts";
+
+const define = { __MEN_BOR__: JSON.stringify(existsSync("public/men.jpg")) };
+const manzil = sayt.manzil.replace(/\/+$/, "");
+const htmlga = (matn: string) =>
+  togrila(matn).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+
+/** Sahifa matnini oldindan HTML qilib beradi: sayt JavaScript yuklanmasdan ham o'qiladi. */
+async function sahifaniChiz() {
+  const server = await createServer({
+    configFile: false,
+    define,
+    appType: "custom",
+    logLevel: "error",
+    server: { middlewareMode: true, hmr: false, ws: false },
+  });
+  try {
+    const { App } = await server.ssrLoadModule("/src/App.tsx");
+    return renderToString(createElement(App));
+  } finally {
+    await server.close();
+  }
+}
+
+/** Sayt nomi, tavsifi va manzilini src/data.ts dan index.html, sitemap va robots.txt ga qo'yadi. */
+function saytMalumoti(): Plugin {
+  let build = false;
+  return {
+    name: "sayt-malumoti",
+    configResolved(config) {
+      build = config.command === "build";
+    },
+    transformIndexHtml: {
+      order: "pre",
+      async handler(html) {
+        const sahifa = build ? await sahifaniChiz() : "";
+        return html
+          .replaceAll("%MANZIL%", manzil)
+          .replaceAll("%NOM%", () => htmlga(sayt.nom))
+          .replaceAll("%TAVSIF%", () => htmlga(sayt.tavsif))
+          .replace("%SAHIFA%", () => sahifa);
+      },
+    },
+    generateBundle() {
+      this.emitFile({
+        type: "asset",
+        fileName: "robots.txt",
+        source: `User-agent: *\nAllow: /\n\nSitemap: ${manzil}/sitemap.xml\n`,
+      });
+      this.emitFile({
+        type: "asset",
+        fileName: "sitemap.xml",
+        source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${manzil}/</loc></url>\n</urlset>\n`,
+      });
+    },
+  };
+}
+
+export default defineConfig({ define, plugins: [react(), saytMalumoti()] });

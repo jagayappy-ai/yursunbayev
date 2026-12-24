@@ -1,0 +1,643 @@
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/shrift/BricolageGrotesque.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+}
+
+:root {
+  --fon: #131212;
+  --matn: #deded8;
+  --kul: #8e8d88;
+
+  --chet: clamp(16px, 3.4vw, 72px); /* sahifa chetidagi bo'sh joy */
+  --ustun: clamp(12px, 1.7vw, 32px); /* ustunlar orasi */
+  --eni: calc(100vw - 2 * var(--chet));
+  --harf: 0.575; /* bosh harfning o'rtacha eni, em da */
+
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--fon);
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  color: var(--matn);
+  font-family: "Bricolage Grotesque", Arial, sans-serif;
+  font-size: clamp(1rem, 0.92rem + 0.3vw, 1.4rem);
+  line-height: 1.4;
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+figure {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+img,
+svg {
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  color: var(--fon);
+  background: var(--matn);
+}
+
+:focus-visible {
+  outline: 2px solid var(--matn);
+  outline-offset: 6px;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+.kul {
+  color: var(--kul);
+}
+
+/* ---------- Ulkan yozuvlar ---------- */
+
+.ism,
+.kasb,
+.sarlavha,
+.aloqa h2 {
+  font-weight: 800;
+  font-variation-settings: "opsz" 96; /* harflar eni har o'lchamda bir xil bo'lsin */
+  line-height: 0.82;
+  letter-spacing: -0.035em;
+}
+
+.sarlavha {
+  margin-left: -0.04em;
+  font-size: min(15vw, calc(var(--eni) / (var(--n) * var(--harf))));
+}
+
+.apostrof {
+  letter-spacing: 0.03em;
+}
+
+/* ---------- Havola va uning to'lqini ---------- */
+
+.havola {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4em;
+}
+
+.havola > span {
+  position: relative;
+  padding-bottom: 0.36em;
+}
+
+.tolqin {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 10px;
+  overflow: visible;
+  fill: currentColor;
+}
+
+.strelka {
+  width: 0.62em;
+  height: 0.62em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- Bosh ekran ---------- */
+
+.bosh {
+  padding: 8px var(--chet) 0;
+}
+
+.menyu {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 40px;
+}
+
+.menyu .havola {
+  padding-block: 12px;
+}
+
+.ism {
+  margin-left: -0.03em;
+  font-size: calc(var(--eni) / (var(--n) * var(--harf)));
+}
+
+.bosh-yuqori {
+  max-width: 21em;
+  margin-top: 28px;
+}
+
+.bosh-rasm {
+  position: relative;
+  margin: 44px calc(-1 * var(--chet)) 0 20vw;
+  aspect-ratio: 4 / 5;
+}
+
+.bosh-rasm img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% 50%;
+  filter: grayscale(1) contrast(1.12) brightness(0.54);
+  animation: ochilish 1s cubic-bezier(0.2, 0.7, 0.1, 1) both;
+}
+
+.bosh-rasm .men {
+  object-position: 50% 25%;
+  filter: grayscale(1) brightness(0.75);
+}
+
+@keyframes ochilish {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+.kasb {
+  position: relative;
+  margin-top: -0.42em;
+  margin-right: -0.01em;
+  font-size: calc(var(--eni) / (var(--k) * var(--harf)));
+  text-align: right;
+}
+
+.kasb span {
+  display: block;
+}
+
+.bosh-past {
+  max-width: 21em;
+  margin-top: 44px;
+}
+
+.bosh-past .havola {
+  margin-top: 18px;
+}
+
+/* ---------- Haqimda ---------- */
+
+.haqimda,
+.ishlar,
+.konikmalar,
+.aloqa {
+  padding: clamp(120px, 17vw, 320px) var(--chet) 0;
+}
+
+.haqimda-asosiy {
+  margin-top: 0.9em;
+  font-size: clamp(1.6rem, 0.95rem + 2.55vw, 4rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.022em;
+}
+
+.haqimda-qolgani {
+  display: grid;
+  gap: 1.1em;
+  max-width: 24em;
+  margin: 40px 0 0 20vw;
+}
+
+/* ---------- Ishlar ---------- */
+
+.ishlar .sarlavha {
+  text-align: right;
+}
+
+.ish {
+  margin-top: clamp(64px, 13vw, 220px);
+}
+
+.ish-rasm {
+  position: relative;
+}
+
+.ish-ekran {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: 50% 0;
+  filter: grayscale(1) brightness(0.87);
+}
+
+.ish-rasm:has(.ish-telefon) {
+  margin-bottom: 9vw;
+}
+
+.ish-telefon {
+  position: absolute;
+  bottom: -9%;
+  left: 5%;
+  width: 40%;
+  padding: 1% 2%;
+  background: var(--fon);
+  border: 2px solid var(--kul);
+  border-radius: clamp(8px, 1.3vw, 26px);
+  filter: grayscale(1);
+}
+
+.ish-rasm figcaption {
+  margin-top: 10px;
+  color: var(--kul);
+  font-size: 0.85em;
+}
+
+.ish-matn {
+  display: grid;
+  gap: 1em;
+  justify-items: start;
+  margin-top: 28px;
+}
+
+.ish-matn > p {
+  max-width: 25em;
+}
+
+.ish h3 {
+  margin-left: -0.03em;
+  font-size: clamp(2.9rem, 6.1vw, 8rem);
+  font-weight: 700;
+  line-height: 0.88;
+  letter-spacing: -0.04em;
+}
+
+.belgi {
+  position: relative;
+  padding: 0.35em 1.1em 0.45em;
+}
+
+.doira {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--kul);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.doira path {
+  vector-effect: non-scaling-stroke;
+}
+
+/* ---------- Ko'nikmalar ---------- */
+
+.konikmalar ul {
+  margin-top: clamp(48px, 7vw, 130px);
+}
+
+.konikmalar li {
+  display: grid;
+  gap: 0.6em;
+}
+
+.konikmalar li + li {
+  margin-top: clamp(24px, 2.8vw, 56px);
+}
+
+.konikmalar li > span:first-child {
+  font-size: clamp(1.8rem, 1.1rem + 3.6vw, 5.4rem);
+  font-weight: 600;
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+}
+
+.konikmalar .kul {
+  max-width: 24em;
+}
+
+/* ---------- Aloqa ---------- */
+
+.aloqa h2 {
+  font-size: calc(var(--eni) / (var(--k) * 0.52));
+}
+
+.yozing > span {
+  position: relative;
+  display: table;
+  padding-bottom: 0.3em;
+}
+
+.yozing .tolqin {
+  height: 0.24em;
+}
+
+.aloqa-matn {
+  max-width: 20em;
+  margin-top: 40px;
+}
+
+.tarmoqlar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 28px;
+  margin-top: 20px;
+}
+
+.tepaga {
+  margin-top: clamp(72px, 9vw, 160px);
+  padding-bottom: 32px;
+  color: var(--kul);
+  text-align: right;
+}
+
+/* ---------- Sichqoncha olib borilganda ---------- */
+
+@media (hover: hover) {
+  .havola:hover .tolqin,
+  .yozing:hover .tolqin {
+    animation: chizish 0.5s cubic-bezier(0.35, 0.1, 0.3, 1);
+  }
+
+  .ish-ekran {
+    transition: filter 0.3s;
+  }
+
+  .ish-rasm a:hover .ish-ekran {
+    filter: grayscale(1) brightness(1);
+  }
+
+  .tepaga .havola:hover {
+    color: var(--matn);
+  }
+}
+
+.havola:focus-visible .tolqin {
+  animation: chizish 0.5s cubic-bezier(0.35, 0.1, 0.3, 1);
+}
+
+@keyframes chizish {
+  from {
+    clip-path: inset(-40% 100% -40% 0);
+  }
+  to {
+    clip-path: inset(-40% 0 -40% 0);
+  }
+}
+
+/* ---------- Planshet ---------- */
+
+@media (min-width: 600px) {
+  .menyu {
+    justify-content: flex-end;
+    gap: 32px;
+  }
+
+  .bosh {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--ustun);
+    padding-top: 16px;
+  }
+
+  .menyu,
+  .ism,
+  .kasb {
+    grid-column: 1 / -1;
+  }
+
+  .bosh-yuqori {
+    grid-column: 1 / 5;
+    align-self: end;
+    margin: 0;
+  }
+
+  .bosh-rasm {
+    grid-column: 5 / -1;
+    margin: 40px calc(-1 * var(--chet)) 0 0;
+    aspect-ratio: 6 / 5;
+  }
+
+  .kasb {
+    font-size: calc(var(--eni) * 0.8 / (var(--k) * var(--harf)));
+  }
+
+  .bosh-past {
+    grid-column: 1 / 8;
+  }
+
+  .haqimda-qolgani {
+    margin-left: 41.6vw;
+  }
+}
+
+/* ---------- Kompyuter ---------- */
+
+@media (min-width: 1000px) {
+  .haqimda,
+  .ish,
+  .konikmalar,
+  .aloqa {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--ustun);
+  }
+
+  /* Ism, rasm va kasb bitta ekranga sig'adi */
+  .bosh {
+    --katta: min(calc((var(--eni) - 23em) / (var(--n) * var(--harf))), 22svh); /* 23em menyuga qoladi */
+    grid-template-rows: auto minmax(200px, 1fr) auto;
+    min-height: max(min(100svh, 78vw), 560px);
+    padding: clamp(18px, 2.4vw, 48px) var(--chet) clamp(22px, 2.6vw, 48px);
+  }
+
+  .menyu {
+    grid-area: 1 / 8 / 2 / -1;
+    gap: clamp(20px, 1.9vw, 40px);
+    align-self: start;
+    margin: 0;
+  }
+
+  .menyu .havola {
+    padding-block: 0 8px;
+  }
+
+  .ism {
+    grid-area: 1 / 1 / 2 / -1;
+    justify-self: start;
+    font-size: var(--katta);
+  }
+
+  .bosh-yuqori {
+    grid-area: 2 / 1 / 3 / 4;
+    align-self: center;
+  }
+
+  .bosh-rasm {
+    grid-area: 2 / 7 / 3 / -1;
+    aspect-ratio: auto;
+    margin-top: clamp(24px, 6svh, 84px);
+    margin-bottom: calc(var(--katta) * -0.42);
+  }
+
+  .bosh-rasm img {
+    object-position: 50% 45%;
+  }
+
+  .kasb {
+    grid-area: 3 / 4 / 4 / -1;
+    justify-self: end;
+    margin-top: 0;
+    font-size: var(--katta);
+  }
+
+  .bosh-past {
+    grid-area: 3 / 1 / 4 / 5;
+    align-self: end;
+    max-width: 17em;
+    margin: 0;
+  }
+
+  .sarlavha {
+    grid-column: 1 / -1;
+    font-size: min(13.5vw, calc(var(--eni) / (var(--n) * var(--harf))));
+  }
+
+  .haqimda-asosiy {
+    grid-column: 5 / -1;
+  }
+
+  .haqimda-qolgani {
+    grid-column: 8 / 12;
+    max-width: none;
+    margin: clamp(40px, 5vw, 96px) 0 0;
+  }
+
+  .ish-matn {
+    margin-top: 0;
+  }
+
+  /* Uchta ish, uch xil joylashuv */
+  .ish:nth-of-type(3n + 1) .ish-rasm {
+    grid-column: 1 / 9;
+    margin-left: calc(-1 * var(--chet));
+  }
+
+  .ish:nth-of-type(3n + 1) .ish-matn {
+    grid-column: 9 / -1;
+    align-self: end;
+  }
+
+  .ish:nth-of-type(3n + 2) .ish-rasm {
+    grid-area: 1 / 5 / 2 / -1;
+    margin-right: calc(-1 * var(--chet));
+  }
+
+  .ish:nth-of-type(3n + 2) .ish-matn {
+    grid-area: 1 / 1 / 2 / 5;
+    align-self: start;
+  }
+
+  .ish:nth-of-type(3n) .ish-rasm {
+    grid-column: 2 / 9;
+  }
+
+  .ish:nth-of-type(3n) .ish-matn {
+    grid-column: 9 / -1;
+    align-self: center;
+  }
+
+  .ish-rasm:has(.ish-telefon) {
+    margin-bottom: 0;
+  }
+
+  .ish-telefon {
+    bottom: -12%;
+    left: -7%;
+    width: 38%;
+  }
+
+  .konikmalar ul {
+    grid-column: 4 / -1;
+  }
+
+  .konikmalar li {
+    grid-template-columns: 5fr 3fr;
+    align-items: end;
+    column-gap: var(--ustun);
+  }
+
+  .konikmalar li > span:only-child {
+    grid-column: 1 / -1;
+  }
+
+  .aloqa h2 {
+    grid-column: 1 / -1;
+    font-size: calc(var(--eni) * 0.97 / (var(--n) * 0.462));
+    white-space: nowrap;
+  }
+
+  .yozing > span {
+    display: inline-block;
+  }
+
+  .aloqa-matn {
+    grid-column: 7 / 10;
+  }
+
+  .tarmoqlar {
+    grid-column: 10 / -1;
+    justify-content: flex-end;
+    margin-top: 40px;
+  }
+
+  .tepaga {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
