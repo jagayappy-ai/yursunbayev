@@ -6,6 +6,9 @@
   sayt uni o'zi to'g'ri belgiga almashtiradi (src/matn.ts).
 */
 
+// Telegram username, @ belgisisiz. Hamma Telegram havolalari shundan olinadi.
+const telegram = "yursunbayev";
+
 export const sayt = {
   // Domen ulaganda faqat shu qatorni almashtiring.
   manzil: "https://yursunbayev.vercel.app",
@@ -30,7 +33,7 @@ export const bosh = {
   kasb: "VEB DASTURCHI",
   yuqoriMatn: "Saytning ko'rinishini ham, orqasida ishlaydigan qismini ham qilaman.",
   pastMatn: "Hozir Vionex ustida ishlayapman. Bu o'zimning Telegram klientim.",
-  havola: { nom: "Telegram", havola: "https://t.me/yursunbayev" } satisfies Havola,
+  havola: { nom: "Telegram", havola: `https://t.me/${telegram}` } satisfies Havola,
 
   // public/men.jpg qo'shilsa, sayt uning o'rniga o'shani oq-qora qilib qo'yadi.
   rasm: "/qush.webp",
@@ -106,12 +109,12 @@ export const konikmalar: { sarlavha: string; royxat: { nom: string; izoh?: strin
 };
 
 export const aloqa = {
-  asosiy: { nom: "Telegramdan yozing", havola: "https://t.me/yursunbayev" } satisfies Havola,
+  asosiy: { nom: "Telegramdan yozing", havola: `https://t.me/${telegram}` } satisfies Havola,
   matn: "Sayt kerak bo'lsa yoki savolingiz bo'lsa, yozavering.",
 
   // Username'ni yozib, qator boshidagi // ni olib tashlang.
   tarmoqlar: [
-    { nom: "@yursunbayev", havola: "https://t.me/yursunbayev" },
+    { nom: `@${telegram}`, havola: `https://t.me/${telegram}` },
     // { nom: "Instagram", havola: "https://instagram.com/USERNAME" },
     // { nom: "GitHub", havola: "https://github.com/USERNAME" },
   ] as Havola[],

@@ -13,11 +13,20 @@ npm run dev
 
 Tayyor sayt `npm run build` bilan yig'iladi, natija `dist` papkasiga tushadi.
 
+## Saytni yangilash
+
+```
+vercel --prod
+```
+
+GitHub'ga push qilishning o'zi saytni yangilamaydi.
+
 ## Nimani qayerdan o'zgartirish mumkin
 
 | Nima | Qayerda |
 | --- | --- |
 | Hamma matn va havolalar | `src/data.ts` |
+| Telegram username | `src/data.ts` boshidagi `telegram` |
 | Sayt manzili | `src/data.ts` ichidagi `sayt.manzil` |
 | Bosh ekrandagi rasm | `public/men.jpg` |
 | Havola yuborilganda chiqadigan rasm | `public/og.jpg`, 1200×630 |
