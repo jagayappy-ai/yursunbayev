@@ -81,4 +81,9 @@ function tezChizish(): Plugin {
   };
 }
 
-export default defineConfig({ define, plugins: [react(), saytMalumoti(), tezChizish()] });
+export default defineConfig({
+  // Eski telefonlar ham ochsin: iPhone 5s (iOS 12) va undan yangilari
+  build: { target: ["es2019", "safari12", "chrome70"] },
+  define,
+  plugins: [react(), saytMalumoti(), tezChizish()],
+});

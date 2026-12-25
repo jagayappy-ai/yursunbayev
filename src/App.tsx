@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useState, type CSSProperties } from "react";
+import { Fragment, useEffect, useState, type ComponentProps, type CSSProperties } from "react";
 import { Doira, Strelka, Tolqin } from "./Chizma.tsx";
 import * as data from "./data.ts";
 import { togrila } from "./matn.ts";
@@ -50,7 +50,7 @@ function useHozirgiBolim() {
         const bolim = document.getElementById(havola.slice(1));
         return bolim && (oxirida || bolim.getBoundingClientRect().top < innerHeight * 0.4);
       });
-      setHozirgi((yetganlar.at(-1) ?? menyu[0]).havola);
+      setHozirgi((yetganlar[yetganlar.length - 1] ?? menyu[0]).havola);
     };
     yangila();
     addEventListener("scroll", yangila, { passive: true });
@@ -74,6 +74,16 @@ function Menyu() {
   );
 }
 
+/** Eski iPhone'lar webp'ni ochmaydi, ular uchun yonida shu nomli .jpg turadi. */
+function Surat({ src, ...qolgani }: ComponentProps<"img"> & { src: string }) {
+  return (
+    <picture>
+      <source type="image/webp" srcSet={src} />
+      <img src={src.replace(/\.webp$/, ".jpg")} {...qolgani} />
+    </picture>
+  );
+}
+
 function Bosh() {
   return (
     <header className="bosh" id="bosh" style={harflar(bosh.ism.length)}>
@@ -84,8 +94,9 @@ function Bosh() {
           <img className="men" src="/men.jpg" alt={bosh.ism} fetchPriority="high" />
         ) : (
           <picture>
-            <source media="(max-width: 599px)" srcSet={bosh.telefonRasmi} />
-            <img src={bosh.rasm} alt={bosh.rasmMatni} fetchPriority="high" />
+            <source media="(max-width: 599px)" type="image/webp" srcSet={bosh.telefonRasmi} />
+            <source type="image/webp" srcSet={bosh.rasm} />
+            <img src={bosh.rasm.replace(/\.webp$/, ".jpg")} alt={bosh.rasmMatni} fetchPriority="high" />
           </picture>
         )}
       </figure>
@@ -135,9 +146,9 @@ function Haqimda() {
 function Rasm({ ish }: { ish: data.Ish }) {
   const rasmlar = (
     <>
-      <img className="ish-ekran" src={ish.rasm} alt={ish.rasmMatni} loading="lazy" />
+      <Surat className="ish-ekran" src={ish.rasm} alt={ish.rasmMatni} loading="lazy" />
       {ish.telefonRasmi && (
-        <img
+        <Surat
           className={ish.telefonTik ? "ish-telefon tik" : "ish-telefon"}
           src={ish.telefonRasmi}
           alt={ish.telefonRasmiMatni}
@@ -147,7 +158,7 @@ function Rasm({ ish }: { ish: data.Ish }) {
     </>
   );
   return (
-    <figure className="ish-rasm">
+    <figure className={`ish-rasm${ish.telefonRasmi ? " telefonli" : ""}${ish.telefonTik ? " tikli" : ""}`}>
       {ish.havola ? (
         <a href={ish.havola} target="_blank" rel="noopener" tabIndex={-1}>
           {rasmlar}

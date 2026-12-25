@@ -45,7 +45,7 @@ export const bosh = {
 export const haqimda = {
   sarlavha: "HAQIMDA",
   asosiy:
-    "Men Rahimjon Yursunbayev, Quvadanman. Full-stack dasturchiman: saytning ko'rinishini ham, bazasini ham, admin panelini ham o'zim qilaman.",
+    "Men Rahimjon Yursunbayev, Quvasoydanman. Full-stack dasturchiman: saytning ko'rinishini ham, bazasini ham, admin panelini ham o'zim qilaman.",
   qolgani: [
     "Brauzerda ochiladigan 3D o'yinlar ham qilaman. Bittasida telefon rulga aylanadi, uni pastda, ishlar orasida ko'rasiz.",
     "Ishlayotganda Claude Code'dan foydalanaman.",
@@ -54,7 +54,7 @@ export const haqimda = {
   ],
   ustun: [
     { nom: "Ism", matn: "Rahimjon Yursunbayev" },
-    { nom: "Qayerdan", matn: "Quva, Farg'ona" },
+    { nom: "Qayerdan", matn: "Quvasoy, Farg'ona" },
     { nom: "Hozir", matn: "Vionex" },
     { nom: "Asosiy vositalar", matn: "React, TypeScript, Supabase" },
   ],

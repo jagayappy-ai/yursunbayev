@@ -30,7 +30,15 @@
   --eni: calc(100vw - 2 * var(--chet));
   --harf: 0.575; /* bosh harfning o'rtacha eni, em da */
 
+  --ekran: 1vh; /* ekran bo'yining yuzdan biri */
+
   color-scheme: dark;
+}
+
+@supports (height: 1svh) {
+  :root {
+    --ekran: 1svh; /* brauzer paneli hisobga olinadi */
+  }
 }
 
 *,
@@ -48,6 +56,7 @@ html {
 
 body {
   margin: 0;
+  overflow-x: hidden;
   overflow-x: clip;
   color: var(--matn);
   font-family: "Bricolage Grotesque", "Zaxira", sans-serif;
@@ -80,6 +89,7 @@ svg {
 a {
   color: inherit;
   text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 ::selection {
@@ -126,7 +136,6 @@ p {
 .havola {
   display: inline-flex;
   align-items: baseline;
-  gap: 0.4em;
 }
 
 .havola > span {
@@ -145,6 +154,8 @@ p {
 }
 
 .strelka {
+  flex: none;
+  margin-left: 0.4em;
   width: 0.62em;
   height: 0.62em;
   fill: none;
@@ -294,7 +305,7 @@ p {
   object-position: 50% 0;
 }
 
-.ish-rasm:has(.ish-telefon) {
+.ish-rasm.telefonli {
   margin-bottom: 9vw;
 }
 
@@ -460,8 +471,6 @@ p {
 
 .tarmoqlar {
   display: flex;
-  flex-wrap: wrap;
-  gap: 14px 28px;
   margin-top: 20px;
 }
 
@@ -519,6 +528,103 @@ p {
   }
 }
 
+/* ---------- Telefon ---------- */
+
+@media (max-width: 599px) {
+  .menyu .havola {
+    padding-block: 12px 10px;
+  }
+
+  /* Ism, rasm va kasb har qanday telefonda birinchi ekranga sig'adi */
+  .bosh {
+    padding-top: 80px;
+  }
+
+  .bosh-yuqori {
+    margin-top: 22px;
+  }
+
+  .bosh-rasm {
+    height: clamp(210px, calc(100 * var(--ekran) - 340px), 112vw);
+    margin-top: 32px;
+    aspect-ratio: auto;
+  }
+
+  .haqimda-ustun {
+    display: block;
+  }
+
+  .haqimda-ustun > div {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    column-gap: var(--ustun);
+    padding-block: 13px;
+    border-top: 1px solid var(--chiziq);
+  }
+
+  /* Rasmlar ekran chetigacha boradi: biri chapga, biri o'ngga */
+  .ish {
+    margin-top: 72px;
+  }
+
+  .ishlar .sarlavha + .ish {
+    margin-top: 40px;
+  }
+
+  .ish-rasm {
+    margin-left: calc(-1 * var(--chet));
+  }
+
+  .ish:nth-of-type(3n + 2) .ish-rasm {
+    margin-right: calc(-1 * var(--chet));
+    margin-left: 0;
+  }
+
+  .telefonlar {
+    display: block;
+    font-size: 8.4vw;
+  }
+
+  .telefonlar a {
+    display: block;
+    padding-block: 8px;
+  }
+
+  .tarmoqlar {
+    display: block;
+    margin-top: 32px;
+  }
+
+  .tarmoqlar .havola {
+    display: flex;
+    justify-content: space-between;
+    padding-block: 15px 11px;
+    border-top: 1px solid var(--chiziq);
+  }
+
+  .havola:active,
+  .telefonlar a:active,
+  .yozing:active {
+    opacity: 0.55;
+  }
+}
+
+/* Barmoq bilan bosiladigan ekranda havolalar kattaroq joy egallaydi */
+@media (pointer: coarse) {
+  main .havola,
+  .bosh-past .havola,
+  .tepaga .havola,
+  .telefonlar a {
+    padding-block: 8px;
+  }
+}
+
+@media (pointer: coarse) and (min-width: 600px) {
+  .tarmoqlar .havola {
+    padding-block: 8px;
+  }
+}
+
 /* Tor telefonda menyuning besh so'zi bir qatorga sig'sin */
 @media (max-width: 420px) {
   .menyu {
@@ -529,6 +635,10 @@ p {
 /* ---------- Planshet ---------- */
 
 @media (min-width: 600px) {
+  .tarmoqlar .havola + .havola {
+    margin-left: 28px;
+  }
+
   .menyu {
     justify-content: flex-end;
     gap: 32px;
@@ -619,9 +729,9 @@ p {
 
   /* Ism, rasm va kasb bitta ekranga sig'adi */
   .bosh {
-    --katta: min(calc((var(--eni) - 26em) / (var(--n) * var(--harf))), 22svh); /* 26em menyuga qoladi */
+    --katta: min(calc((var(--eni) - 26em) / (var(--n) * var(--harf))), calc(22 * var(--ekran))); /* 26em menyuga qoladi */
     grid-template-rows: auto minmax(200px, 1fr) auto;
-    min-height: max(min(100svh, 78vw), 560px);
+    min-height: max(min(calc(100 * var(--ekran)), 78vw), 560px);
     padding: clamp(18px, 2.4vw, 48px) var(--chet) clamp(22px, 2.6vw, 48px);
   }
 
@@ -650,7 +760,7 @@ p {
   .bosh-rasm {
     grid-area: 2 / 7 / 3 / -1;
     aspect-ratio: auto;
-    margin-top: clamp(24px, 6svh, 84px);
+    margin-top: clamp(24px, calc(6 * var(--ekran)), 84px);
     margin-bottom: calc(var(--katta) * -0.42);
   }
 
@@ -725,11 +835,11 @@ p {
   }
 
   /* pastga osilib turgan telefon rasmi keyingi qatorga yaqin kelib qolmasin */
-  .ish-rasm:has(.ish-telefon) {
+  .ish-rasm.telefonli {
     margin-bottom: 1.6vw;
   }
 
-  .ish-rasm:has(.tik) {
+  .ish-rasm.tikli {
     margin-bottom: 3.4vw;
   }
 
@@ -776,8 +886,81 @@ p {
     margin-top: 40px;
   }
 
+  .tarmoqlar .havola + .havola {
+    margin: 14px 0 0;
+  }
+
   .tepaga {
     grid-column: 1 / -1;
+  }
+}
+
+/* ---------- Juda eski telefonlar (iOS 12-13): clamp() va min() ni bilmaydi ---------- */
+
+@supports not (width: clamp(1px, 2px, 3px)) {
+  :root {
+    --chet: 16px;
+    --ustun: 12px;
+  }
+
+  body {
+    font-size: 17px;
+  }
+
+  .sarlavha {
+    font-size: 12.5vw;
+  }
+
+  .haqimda,
+  .ishlar,
+  .konikmalar,
+  .narxlar,
+  .aloqa {
+    padding: 80px var(--chet) 0;
+  }
+
+  .narxlar {
+    margin-top: 80px;
+    padding-bottom: 64px;
+  }
+
+  .menyu {
+    font-size: 4vw;
+  }
+
+  .bosh-rasm {
+    height: 90vw;
+  }
+
+  .haqimda-asosiy {
+    font-size: 26px;
+  }
+
+  .narxlar-asosiy > p,
+  .narxlar h3 {
+    font-size: 23px;
+  }
+
+  .ish h3 {
+    font-size: 46px;
+  }
+
+  .konikmalar h3 {
+    font-size: 29px;
+  }
+
+  .konikmalar ul,
+  .narxlar ul {
+    margin-top: 28px;
+  }
+
+  .konikmalar li,
+  .narxlar li {
+    padding: 20px 0;
+  }
+
+  .tepaga {
+    margin-top: 48px;
   }
 }
 
