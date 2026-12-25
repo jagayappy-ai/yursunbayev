@@ -27,6 +27,7 @@ GitHub'ga push qilishning o'zi saytni yangilamaydi.
 | --- | --- |
 | Hamma matn va havolalar | `src/data.ts` |
 | Telegram username | `src/data.ts` boshidagi `telegram` |
+| Narxlar va telefon raqamlar | `src/data.ts` ichidagi `narxlar` va `aloqa` |
 | Sayt manzili | `src/data.ts` ichidagi `sayt.manzil` |
 | Bosh ekrandagi rasm | `public/men.jpg` |
 | Havola yuborilganda chiqadigan rasm | `public/og.jpg`, 1200×630 |

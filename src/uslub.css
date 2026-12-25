@@ -88,7 +88,7 @@ a {
 }
 
 :focus-visible {
-  outline: 2px solid var(--matn);
+  outline: 2px solid currentColor;
   outline-offset: 6px;
 }
 
@@ -245,6 +245,7 @@ p {
 .haqimda,
 .ishlar,
 .konikmalar,
+.narxlar,
 .aloqa {
   padding: clamp(80px, 11.3vw, 213px) var(--chet) 0;
 }
@@ -260,6 +261,7 @@ p {
 .haqimda-qolgani {
   display: grid;
   gap: 1.1em;
+  align-content: start;
   max-width: 24em;
   margin: 40px 0 0 20vw;
 }
@@ -379,6 +381,50 @@ p {
   letter-spacing: -0.03em;
 }
 
+/* ---------- Narxlar: ranglar teskari, och fonda ---------- */
+
+.narxlar {
+  margin-top: clamp(80px, 11.3vw, 213px);
+  padding-block: clamp(64px, 8vw, 150px);
+  color: var(--fon);
+  background: var(--matn);
+}
+
+.narxlar-asosiy {
+  margin-top: 32px;
+}
+
+.narxlar-asosiy > p {
+  max-width: 21em;
+  margin-bottom: 1em;
+  font-size: clamp(1.4rem, 1rem + 1.5vw, 2.8rem);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.narxlar ul {
+  margin-top: clamp(32px, 4.5vw, 84px);
+}
+
+.narxlar li {
+  display: grid;
+  gap: 0.5em var(--ustun);
+  padding-block: clamp(18px, 1.7vw, 34px);
+  border-top: 1px solid var(--fon);
+}
+
+.narxlar h3 {
+  font-size: clamp(1.45rem, 1rem + 1.7vw, 3rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.narx {
+  font-weight: 700;
+}
+
 /* ---------- Aloqa ---------- */
 
 .aloqa h2 {
@@ -393,6 +439,18 @@ p {
 
 .yozing .tolqin {
   height: 0.24em;
+}
+
+.telefonlar {
+  display: grid;
+  gap: 0.3em;
+  justify-items: start;
+  margin-top: 40px;
+  font-size: clamp(1.6rem, 1.1rem + 2vw, 3.6rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
 }
 
 .aloqa-matn {
@@ -425,6 +483,14 @@ p {
   .tepaga .havola:hover {
     color: var(--matn);
   }
+
+  .telefonlar a {
+    transition: color 0.2s;
+  }
+
+  .telefonlar a:hover {
+    color: var(--kul);
+  }
 }
 
 @media (hover: hover) and (min-width: 600px) {
@@ -450,6 +516,13 @@ p {
   }
   to {
     clip-path: inset(-40% 0 -40% 0);
+  }
+}
+
+/* Tor telefonda menyuning besh so'zi bir qatorga sig'sin */
+@media (max-width: 420px) {
+  .menyu {
+    font-size: clamp(0.84rem, 4.1vw, 1rem);
   }
 }
 
@@ -514,6 +587,15 @@ p {
     align-content: start;
   }
 
+  .narxlar li {
+    grid-template-columns: 1fr 1fr;
+    align-items: baseline;
+  }
+
+  .narx {
+    grid-column: 2;
+  }
+
   .konikmalar li {
     grid-template-columns: 1fr auto;
   }
@@ -528,6 +610,7 @@ p {
 @media (min-width: 1000px) {
   .ish,
   .konikmalar,
+  .narxlar,
   .aloqa {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -536,7 +619,7 @@ p {
 
   /* Ism, rasm va kasb bitta ekranga sig'adi */
   .bosh {
-    --katta: min(calc((var(--eni) - 22em) / (var(--n) * var(--harf))), 22svh); /* 22em menyuga qoladi */
+    --katta: min(calc((var(--eni) - 26em) / (var(--n) * var(--harf))), 22svh); /* 26em menyuga qoladi */
     grid-template-rows: auto minmax(200px, 1fr) auto;
     min-height: max(min(100svh, 78vw), 560px);
     padding: clamp(18px, 2.4vw, 48px) var(--chet) clamp(22px, 2.6vw, 48px);
@@ -660,6 +743,18 @@ p {
     grid-column: 4 / -1;
   }
 
+  .narxlar-asosiy {
+    grid-column: 6 / -1;
+  }
+
+  .narxlar ul {
+    grid-column: 1 / -1;
+  }
+
+  .telefonlar {
+    grid-column: 1 / 7;
+  }
+
   .aloqa h2 {
     grid-column: 1 / -1;
     font-size: calc(var(--eni) * 0.97 / (var(--n) * 0.462));
@@ -676,7 +771,8 @@ p {
 
   .tarmoqlar {
     grid-column: 10 / -1;
-    justify-content: flex-end;
+    flex-direction: column;
+    align-items: flex-end;
     margin-top: 40px;
   }
 

@@ -14,7 +14,7 @@ export const sayt = {
   manzil: "https://yursunbayev.vercel.app",
 
   // Brauzer varag'ida va havola yuborilganda ko'rinadi.
-  nom: "Yursunbayev, veb dasturchi",
+  nom: "Rahimjon Yursunbayev, veb dasturchi",
   tavsif:
     "React saytlar, login va ma'lumotlar bazasi bor saytlar, admin panellar va brauzerda ochiladigan 3D o'yinlar qilaman.",
 };
@@ -25,6 +25,7 @@ export const menyu: Havola[] = [
   { nom: "haqimda", havola: "#haqimda" },
   { nom: "ishlar", havola: "#ishlar" },
   { nom: "ko'nikmalar", havola: "#konikmalar" },
+  { nom: "narxlar", havola: "#narxlar" },
   { nom: "aloqa", havola: "#aloqa" },
 ];
 
@@ -44,7 +45,7 @@ export const bosh = {
 export const haqimda = {
   sarlavha: "HAQIMDA",
   asosiy:
-    "Veb dasturchiman. React'da sayt qilaman, kerak bo'lsa login, ma'lumotlar bazasi va admin paneli bilan.",
+    "Men Rahimjon Yursunbayev, Quvadanman. Full-stack dasturchiman: saytning ko'rinishini ham, bazasini ham, admin panelini ham o'zim qilaman.",
   qolgani: [
     "Brauzerda ochiladigan 3D o'yinlar ham qilaman. Bittasida telefon rulga aylanadi, uni pastda, ishlar orasida ko'rasiz.",
     "Ishlayotganda Claude Code'dan foydalanaman.",
@@ -52,6 +53,8 @@ export const haqimda = {
     // "Ishdan tashqari ... qiziqaman.",
   ],
   ustun: [
+    { nom: "Ism", matn: "Rahimjon Yursunbayev" },
+    { nom: "Qayerdan", matn: "Quva, Farg'ona" },
     { nom: "Hozir", matn: "Vionex" },
     { nom: "Asosiy vositalar", matn: "React, TypeScript, Supabase" },
   ],
@@ -113,12 +116,12 @@ export const konikmalar: { sarlavha: string; royxat: Konikma[] } = {
   royxat: [
     {
       nom: "React saytlar",
-      izoh: "Telefonda ham, kompyuterda ham ishlaydi.",
-      loyiha: { nom: "Vionex", havola: "https://dist-lemon-nu.vercel.app" },
+      izoh: "Telefonda ham, kompyuterda ham ishlaydi. Qidiruv, filtr va bir nechta til qo'sha olaman.",
+      loyiha: { nom: "StudyPath", havola: "https://studypath-uz.vercel.app" },
     },
     {
       nom: "Full-stack saytlar",
-      izoh: "Login va ma'lumotlar bazasi bilan. Bazasi Supabase'da.",
+      izoh: "Ro'yxatdan o'tish, login va ma'lumotlar bazasi bilan. Bazasi Supabase'da.",
       loyiha: { nom: "StudyPath", havola: "https://studypath-uz.vercel.app" },
     },
     {
@@ -127,10 +130,31 @@ export const konikmalar: { sarlavha: string; royxat: Konikma[] } = {
       loyiha: { nom: "StudyPath", havola: "https://studypath-uz.vercel.app" },
     },
     {
+      nom: "Kompyuter va telefon ilovalari",
+      izoh: "Windows uchun Electron'da. Hozir Telegram klientini shunday qilyapman.",
+      loyiha: { nom: "Vionex", havola: "https://dist-lemon-nu.vercel.app" },
+    },
+    {
       nom: "Brauzerdagi 3D o'yinlar",
-      izoh: "O'rnatish shart emas, havolani ochib o'ynaysiz.",
+      izoh: "O'rnatish shart emas. Ikki kishilik rejim va telefondan boshqarish ham bo'ladi.",
       loyiha: { nom: "3D mashina o'yini", havola: "https://oyin-three-drab.vercel.app" },
     },
+  ],
+};
+
+export type Narx = { nom: string; matn: string; narx?: string };
+
+export const narxlar: { sarlavha: string; asosiy: string; havola: Havola; royxat: Narx[] } = {
+  sarlavha: "NARXLAR",
+  asosiy: "Narx ishning hajmiga qarab kelishiladi. Nima kerakligini yozing, narxini aytaman.",
+  havola: { nom: "Narxini so'rash", havola: `https://t.me/${telegram}` },
+
+  // Aniq narx qo'yish uchun qatorga narx: "... so'mdan" deb qo'shing.
+  royxat: [
+    { nom: "Oddiy sayt", matn: "Narxi sahifalar soni va dizayniga bog'liq." },
+    { nom: "Login va bazasi bor sayt", matn: "Narxi nimalar saqlanishi va kimlar kirishiga bog'liq." },
+    { nom: "Admin panel", matn: "Narxi nimalarni boshqarish kerakligiga bog'liq." },
+    { nom: "Ilova yoki 3D o'yin", matn: "Narxini g'oyani eshitgandan keyin aytaman." },
   ],
 };
 
@@ -138,11 +162,12 @@ export const aloqa = {
   asosiy: { nom: "Telegramdan yozing", havola: `https://t.me/${telegram}` } satisfies Havola,
   matn: "Sayt kerak bo'lsa yoki savolingiz bo'lsa, yozavering.",
 
-  // Username'ni yozib, qator boshidagi // ni olib tashlang.
+  telefonlar: ["+998 20 001 30 85", "+998 20 025 16 42"],
+
   tarmoqlar: [
-    { nom: `@${telegram}`, havola: `https://t.me/${telegram}` },
+    { nom: "Telegram", havola: `https://t.me/${telegram}` },
     { nom: "GitHub", havola: "https://github.com/jagayappy-ai" },
-    // { nom: "Instagram", havola: "https://instagram.com/USERNAME" },
+    { nom: "Instagram", havola: "https://www.instagram.com/yursunboyev._/" },
   ] as Havola[],
 
   tepaga: "tepaga",

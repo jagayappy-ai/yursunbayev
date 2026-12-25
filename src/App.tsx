@@ -3,7 +3,7 @@ import { Doira, Strelka, Tolqin } from "./Chizma.tsx";
 import * as data from "./data.ts";
 import { togrila } from "./matn.ts";
 
-const { bosh, menyu, haqimda, ishlar, konikmalar, aloqa } = togrila({ ...data });
+const { bosh, menyu, haqimda, ishlar, konikmalar, narxlar, aloqa } = togrila({ ...data });
 
 /** Ulkan yozuv ekranga sig'ishi uchun CSS'ga harflar sonini beradi. */
 const harflar = (soni: number) => ({ "--n": soni }) as CSSProperties;
@@ -205,6 +205,29 @@ function Konikmalar() {
   );
 }
 
+function Narxlar() {
+  return (
+    <section className="narxlar" id="narxlar">
+      <Sarlavha>{narxlar.sarlavha}</Sarlavha>
+      <div className="narxlar-asosiy">
+        <p>{narxlar.asosiy}</p>
+        <Havola {...narxlar.havola} />
+      </div>
+      <ul>
+        {narxlar.royxat.map(({ nom, matn, narx }) => (
+          <li key={nom}>
+            <h3>
+              <Zich>{nom}</Zich>
+            </h3>
+            <p>{matn}</p>
+            {narx && <p className="narx">{narx}</p>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 function Aloqa() {
   const { asosiy } = aloqa;
   return (
@@ -222,6 +245,13 @@ function Aloqa() {
           ))}
         </a>
       </h2>
+      <div className="telefonlar">
+        {aloqa.telefonlar.map((t) => (
+          <a key={t} href={`tel:${t.replace(/\s/g, "")}`}>
+            {t}
+          </a>
+        ))}
+      </div>
       <p className="aloqa-matn">{aloqa.matn}</p>
       <div className="tarmoqlar">
         {aloqa.tarmoqlar.map((t) => (
@@ -244,6 +274,7 @@ export function App() {
         <Haqimda />
         <Ishlar />
         <Konikmalar />
+        <Narxlar />
       </main>
       <Aloqa />
     </>
