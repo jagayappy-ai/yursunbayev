@@ -7,3 +7,4 @@ dist-admin
 *.local
 *.log
 .DS_Store
+supabase/.temp
