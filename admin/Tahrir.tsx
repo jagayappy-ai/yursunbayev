@@ -76,6 +76,14 @@ export function NarxlarTahriri({ k, ozgardi }: Props) {
   );
 }
 
+const BOLIMLAR = [
+  { id: "haqimda", nom: "Haqimda" },
+  { id: "ishlar", nom: "Ishlar" },
+  { id: "konikmalar", nom: "Ko'nikmalar" },
+  { id: "narxlar", nom: "Narxlar" },
+  { id: "aloqa", nom: "Aloqa" },
+] as const;
+
 export function MatnlarTahriri({ k, ozgardi }: Props) {
   const { bosh, haqimda, konikmalar, aloqa, sayt } = k;
   const b = (q: Partial<Kontent["bosh"]>) => ozgardi({ ...k, bosh: { ...bosh, ...q } });
@@ -206,6 +214,31 @@ export function MatnlarTahriri({ k, ozgardi }: Props) {
           qiymat={aloqa.asosiy.nom}
           ozgardi={(nom) => a({ asosiy: { ...aloqa.asosiy, nom } })}
         />
+      </section>
+
+      <section className="guruh">
+        <h2>Sarlavhalar va menyu</h2>
+        {BOLIMLAR.map(({ id, nom }) => {
+          const m = k.menyu.find((x) => x.havola === `#${id}`);
+          return (
+            <div className="juft" key={id}>
+              {id !== "aloqa" && (
+                <Maydon
+                  nom={`${nom}: sarlavhasi`}
+                  qiymat={k[id].sarlavha}
+                  ozgardi={(sarlavha) => ozgardi({ ...k, [id]: { ...k[id], sarlavha } })}
+                />
+              )}
+              {m && (
+                <Maydon
+                  nom={`${nom}: menyudagi nomi`}
+                  qiymat={m.nom}
+                  ozgardi={(n) => ozgardi({ ...k, menyu: k.menyu.map((x) => (x === m ? { ...x, nom: n } : x)) })}
+                />
+              )}
+            </div>
+          );
+        })}
       </section>
 
       <section className="guruh">

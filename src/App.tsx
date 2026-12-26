@@ -121,6 +121,7 @@ function Bosh() {
 }
 
 function Sarlavha({ children }: { children: string }) {
+  if (!children) return null;
   return (
     <h2 className="sarlavha" style={harflar(children.length)}>
       <Zich>{children}</Zich>
