@@ -1,12 +1,19 @@
-import { existsSync } from "node:fs";
 import react from "@vitejs/plugin-react";
 import { createElement } from "react";
 import { renderToString } from "react-dom/server";
 import { createServer, defineConfig, type Plugin } from "vite";
-import { sayt } from "./src/data.ts";
+import { bazadanOl, type Nusxa } from "./src/baza.ts";
+import { kontent } from "./src/data.ts";
 import { togrila } from "./src/matn.ts";
 
-const define = { __MEN_BOR__: JSON.stringify(existsSync("public/men.jpg")) };
+// Sahifaga bazadagi oxirgi matn qo'yiladi, baza ochilmasa data.ts dagisi
+const nusxa: Nusxa = (await bazadanOl(AbortSignal.timeout(15000)).catch((xato) => {
+  console.warn("Bazadan matn olinmadi, data.ts dagisi qo'yildi:", String(xato));
+  return null;
+})) ?? { kontent, yangilangan: "" };
+
+const { sayt } = nusxa.kontent;
+const define = { __NUSXA__: JSON.stringify(nusxa) };
 const manzil = sayt.manzil.replace(/\/+$/, "");
 const htmlga = (matn: string) =>
   togrila(matn).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
@@ -22,13 +29,13 @@ async function sahifaniChiz() {
   });
   try {
     const { App } = await server.ssrLoadModule("/src/App.tsx");
-    return renderToString(createElement(App));
+    return renderToString(createElement(App, { nusxa }));
   } finally {
     await server.close();
   }
 }
 
-/** Sayt nomi, tavsifi va manzilini src/data.ts dan index.html, sitemap va robots.txt ga qo'yadi. */
+/** Sayt nomi, tavsifi va manzilini index.html, sitemap va robots.txt ga qo'yadi. */
 function saytMalumoti(): Plugin {
   let build = false;
   return {

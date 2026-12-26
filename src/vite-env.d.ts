@@ -1,4 +1,4 @@
 /// <reference types="vite/client" />
 
-/** public/men.jpg bormi? vite.config.ts tekshiradi. */
-declare const __MEN_BOR__: boolean;
+/** Build paytida bazadan olingan matn, vite.config.ts qo'yadi. */
+declare const __NUSXA__: import("./baza.ts").Nusxa;

@@ -1,6 +1,6 @@
 /*
-  Saytdagi hamma matn va havolalar shu faylda. Saytni o'zgartirish uchun
-  boshqa faylga tegish shart emas.
+  Saytning boshlang'ich matni. Asosiy nusxa bazada turadi va admin paneldan
+  o'zgartiriladi. Baza ochilmay qolsa, sayt shu fayldagi matnni ko'rsatadi.
 
   Apostrof: o', g', ma'lumot kabi so'zlarni oddiy ' bilan yozavering,
   sayt uni o'zi to'g'ri belgiga almashtiradi (src/matn.ts).
@@ -36,7 +36,6 @@ export const bosh = {
   pastMatn: "Hozir Vionex ustida ishlayapman. Bu o'zimning Telegram klientim.",
   havola: { nom: "Telegram", havola: `https://t.me/${telegram}` } satisfies Havola,
 
-  // public/men.jpg qo'shilsa, sayt uning o'rniga o'shani oq-qora qilib qo'yadi.
   rasm: "/qush.webp",
   telefonRasmi: "/qush-telefon.webp", // telefon uchun yengilroq nusxa
   rasmMatni: "Devor yonida uchayotgan qush va uning devorga tushgan soyasi",
@@ -48,9 +47,6 @@ export const haqimda = {
     "Men Rahimjon Yursunbayev, Quvasoydanman. Full-stack dasturchiman: saytning ko'rinishini ham, bazasini ham, admin panelini ham o'zim qilaman.",
   qolgani: [
     "Brauzerda ochiladigan 3D o'yinlar ham qilaman. Bittasida telefon rulga aylanadi, uni pastda, ishlar orasida ko'rasiz.",
-    "Ishlayotganda Claude Code'dan foydalanaman.",
-    // Qiziqishlaringizni shu yerga yangi qator qilib qo'shing, masalan:
-    // "Ishdan tashqari ... qiziqaman.",
   ],
   ustun: [
     { nom: "Ism", matn: "Rahimjon Yursunbayev" },
@@ -146,15 +142,35 @@ export type Narx = { nom: string; matn: string; narx?: string };
 
 export const narxlar: { sarlavha: string; asosiy: string; havola: Havola; royxat: Narx[] } = {
   sarlavha: "NARXLAR",
-  asosiy: "Narx ishning hajmiga qarab kelishiladi. Nima kerakligini yozing, narxini aytaman.",
-  havola: { nom: "Narxini so'rash", havola: `https://t.me/${telegram}` },
+  asosiy: "Bular boshlang'ich narxlar. Nima kerakligini yozing, aniq summasini ish boshlanishidan oldin aytaman.",
+  havola: { nom: "Telegramdan so'rash", havola: `https://t.me/${telegram}` },
 
-  // Aniq narx qo'yish uchun qatorga narx: "... so'mdan" deb qo'shing.
   royxat: [
-    { nom: "Oddiy sayt", matn: "Narxi sahifalar soni va dizayniga bog'liq." },
-    { nom: "Login va bazasi bor sayt", matn: "Narxi nimalar saqlanishi va kimlar kirishiga bog'liq." },
-    { nom: "Admin panel", matn: "Narxi nimalarni boshqarish kerakligiga bog'liq." },
-    { nom: "Ilova yoki 3D o'yin", matn: "Narxini g'oyani eshitgandan keyin aytaman." },
+    {
+      nom: "Bir sahifali sayt",
+      matn: "O'zingiz, xizmatingiz yoki bitta mahsulot haqida. Telefonga ham moslangan.",
+      narx: "1 500 000 so'mdan",
+    },
+    {
+      nom: "Ko'p sahifali sayt",
+      matn: "Kompaniya, o'quv markaz yoki restoran uchun. Narxi sahifalar soniga bog'liq.",
+      narx: "3 000 000 so'mdan",
+    },
+    {
+      nom: "Admin panel",
+      matn: "Tayyor saytga qo'shiladi. Matn, rasm va narxlarni o'zingiz o'zgartirasiz.",
+      narx: "2 500 000 so'mdan",
+    },
+    {
+      nom: "Login va bazasi bor sayt",
+      matn: "Ro'yxatdan o'tish, qidiruv, shaxsiy sahifa. Admin panel ham ichida.",
+      narx: "6 000 000 so'mdan",
+    },
+    {
+      nom: "Ilova yoki 3D o'yin",
+      matn: "Windows ilovasi yoki brauzerdagi o'yin. Narxi g'oyaning kattaligiga bog'liq.",
+      narx: "8 000 000 so'mdan",
+    },
   ],
 };
 
@@ -162,7 +178,7 @@ export const aloqa = {
   asosiy: { nom: "Telegramdan yozing", havola: `https://t.me/${telegram}` } satisfies Havola,
   matn: "Sayt kerak bo'lsa yoki savolingiz bo'lsa, yozavering.",
 
-  telefonlar: ["+998 20 001 30 85", "+998 20 025 16 42"],
+  telefonlar: ["+998 20 001 30 85"],
 
   tarmoqlar: [
     { nom: "Telegram", havola: `https://t.me/${telegram}` },
@@ -172,3 +188,6 @@ export const aloqa = {
 
   tepaga: "tepaga",
 };
+
+export const kontent = { sayt, menyu, bosh, haqimda, ishlar, konikmalar, narxlar, aloqa };
+export type Kontent = typeof kontent;

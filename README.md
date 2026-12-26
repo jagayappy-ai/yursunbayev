@@ -2,39 +2,38 @@
 
 Shaxsiy saytim: https://yursunbayev.vercel.app
 
-React, TypeScript va Vite'da qilingan. Uslubi oddiy CSS, boshqa kutubxona yo'q.
+React, TypeScript va Vite'da qilingan. Uslubi oddiy CSS. Matn, rasm va statistika Supabase'da turadi.
+
+| Papka | Nima |
+| --- | --- |
+| `src` | sayt |
+| `admin` | admin panel, alohida manzilda ochiladi |
+| `supabase/baza.sql` | baza jadvallari va ruxsatlar |
 
 ## Ishga tushirish
 
 ```
 npm install
-npm run dev
+npm run dev         # sayt
+npm run dev:admin   # admin panel
 ```
 
-Tayyor sayt `npm run build` bilan yig'iladi, natija `dist` papkasiga tushadi.
-
-## Saytni yangilash
-
-```
-vercel --prod
-```
-
-GitHub'ga push qilishning o'zi saytni yangilamaydi.
+`npm run build` saytni `dist` papkasiga, `npm run build:admin` panelni `dist-admin` papkasiga yig'adi.
 
 ## Nimani qayerdan o'zgartirish mumkin
 
-| Nima | Qayerda |
-| --- | --- |
-| Hamma matn va havolalar | `src/data.ts` |
-| Telegram username | `src/data.ts` boshidagi `telegram` |
-| Narxlar va telefon raqamlar | `src/data.ts` ichidagi `narxlar` va `aloqa` |
-| Sayt manzili | `src/data.ts` ichidagi `sayt.manzil` |
-| Bosh ekrandagi rasm | `public/men.jpg` |
-| Havola yuborilganda chiqadigan rasm | `public/og.jpg`, 1200×630 |
+Matnlar, loyihalar, narxlar, rasmlar, telefon va havolalar admin paneldan o'zgaradi. Saqlangani saytda darrov ko'rinadi.
 
-Domen ulaganda faqat `sayt.manzil` qatori almashadi. Canonical, Open Graph, `sitemap.xml` va `robots.txt` manzilni o'shandan oladi.
+`src/data.ts` da boshlang'ich nusxa turadi, baza ochilmay qolsa sayt o'shani ko'rsatadi. Kodda faqat ikki narsa o'zgartiriladi:
 
-`public/men.jpg` qo'yilsa, keyingi build'da qush o'rniga o'sha rasm chiqadi. Uni oq-qora qilish shart emas, sayt o'zi qiladi. Hajmi 300 KB dan oshmagani yaxshi, aks holda telefonda sekin ochiladi.
+- sayt manzili: `src/data.ts` ichidagi `sayt.manzil`. Canonical, Open Graph, `sitemap.xml` va `robots.txt` manzilni o'shandan oladi;
+- havola yuborilganda chiqadigan rasm: `public/og.jpg`, 1200×630.
+
+## Baza
+
+Yangi Supabase loyihasida `supabase/baza.sql` SQL Editor'da bir marta ishga tushiriladi, keyin admin akkauntining `id` si `adminlar` jadvaliga qo'shiladi. Matnni hamma o'qiydi, o'zgartirish va statistikani ko'rish esa faqat `adminlar` dagi akkauntga ochiq. Buni bazaning o'zi tekshiradi.
+
+Statistikada qurilma turi, modeli, brauzer va qaysi saytdan kelgani yoziladi. IP manzil va joylashuv yozilmaydi.
 
 ## Rasm va shrift
 
