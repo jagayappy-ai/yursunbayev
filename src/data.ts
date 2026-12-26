@@ -11,7 +11,7 @@ const telegram = "yursunbayev";
 
 export const sayt = {
   // Domen ulaganda faqat shu qatorni almashtiring.
-  manzil: "https://yursunbayev.vercel.app",
+  manzil: "https://yursunbayev.uz",
 
   // Brauzer varag'ida va havola yuborilganda ko'rinadi.
   nom: "Rahimjon Yursunbayev, veb dasturchi",

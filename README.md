@@ -1,6 +1,6 @@
 # Yursunbayev
 
-Shaxsiy saytim: https://yursunbayev.vercel.app
+Shaxsiy saytim: https://yursunbayev.uz
 
 React, TypeScript va Vite'da qilingan. Uslubi oddiy CSS. Matn, rasm va statistika Supabase'da turadi.
 

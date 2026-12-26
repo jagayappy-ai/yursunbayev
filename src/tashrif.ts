@@ -72,7 +72,7 @@ async function modeli(ua: string, turi: string, mijoz?: Mijoz) {
 export async function tashrifYoz(sayt: string) {
   const ua = navigator.userAgent;
   const bot = navigator.webdriver || /bot|crawl|spider|preview|lighthouse|headless/i.test(ua);
-  if (bot || !(location.hostname === sayt || location.hostname === "yursunbayev.uz")) return;
+  if (bot || !(location.hostname === sayt || location.hostname === "yursunbayev.vercel.app")) return;
 
   const mijoz = (navigator as Navigator & { userAgentData?: Mijoz }).userAgentData;
   const ipad = /iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
